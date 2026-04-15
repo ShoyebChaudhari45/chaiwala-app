@@ -1,0 +1,129 @@
+<resources>
+    <string name="app_name">Chai Coffee Manager</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Track your daily chai &amp; coffee</string>
+
+    <!-- Auth -->
+    <string name="login_title">Welcome Back!</string>
+    <string name="login_subtitle">Sign in to manage your chai &amp; coffee</string>
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join to start tracking</string>
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_name">Full Name</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_register">Create Account</string>
+    <string name="btn_goto_register">Don\'t have an account? Register</string>
+    <string name="btn_goto_login">Already have an account? Sign In</string>
+    <string name="select_role">Select your role</string>
+    <string name="role_admin">Admin (Office Manager)</string>
+    <string name="role_office_boy">Office Boy</string>
+    <string name="role_vendor">Vendor (Chaiwala)</string>
+
+    <!-- Setup -->
+    <string name="setup_title">First Time Setup</string>
+    <string name="setup_subtitle">Set the prices for chai &amp; coffee</string>
+    <string name="hint_chai_price">Chai Price (₹)</string>
+    <string name="hint_coffee_price">Coffee Price (₹)</string>
+    <string name="btn_save_prices">Save &amp; Continue</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="today_summary">Today\'s Summary</string>
+    <string name="total_chai">Total Chai</string>
+    <string name="total_coffee">Total Coffee</string>
+    <string name="total_amount">Total Amount</string>
+    <string name="btn_add_entry">➕ Add Entry</string>
+    <string name="btn_calendar">📅 Calendar</string>
+    <string name="btn_reports">📊 Reports</string>
+    <string name="btn_settings">⚙️ Settings</string>
+    <string name="btn_history">📜 History</string>
+    <string name="no_entries_today">No entries yet today.\nTap + to add one!</string>
+    <string name="welcome_user">Welcome, %1$s</string>
+    <string name="role_badge">%1$s</string>
+
+    <!-- Add Entry -->
+    <string name="add_entry_title">Add Entry</string>
+    <string name="edit_entry_title">Edit Entry</string>
+    <string name="hint_date">Select Date</string>
+    <string name="hint_chai_count">Chai Count</string>
+    <string name="hint_coffee_count">Coffee Count</string>
+    <string name="hint_notes">Notes (optional)</string>
+    <string name="total_label">Total: ₹%1$s</string>
+    <string name="btn_save_entry">Save Entry</string>
+    <string name="btn_update_entry">Update Entry</string>
+    <string name="entry_saved">Entry saved successfully!</string>
+    <string name="entry_updated">Entry updated successfully!</string>
+    <string name="duplicate_warning">An entry already exists for this date. Do you want to update it?</string>
+
+    <!-- Calendar -->
+    <string name="calendar_title">Calendar View</string>
+    <string name="no_entries_date">No entries for this date</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Reports</string>
+    <string name="daily_report">Daily Report</string>
+    <string name="monthly_report">Monthly Report</string>
+    <string name="select_date">Select Date</string>
+    <string name="select_month">Select Month</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="share_whatsapp">Share on WhatsApp</string>
+    <string name="report_summary">Chai: %1$d | Coffee: %2$d | Total: ₹%3$s</string>
+    <string name="monthly_chart_title">Monthly Expense Chart</string>
+    <string name="no_data">No data available</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="filter_all">All</string>
+    <string name="filter_date">By Date</string>
+    <string name="filter_month">By Month</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="price_settings">Price Settings</string>
+    <string name="notification_settings">Notification Settings</string>
+    <string name="enable_notification">Daily Reminder</string>
+    <string name="notification_time">Reminder Time</string>
+    <string name="data_management">Data Management</string>
+    <string name="reset_data">Reset All Data</string>
+    <string name="reset_confirm">Are you sure? This will delete ALL entries. This action cannot be undone.</string>
+    <string name="btn_update_prices">Update Prices</string>
+    <string name="prices_updated">Prices updated successfully!</string>
+    <string name="data_reset">All data has been reset!</string>
+    <string name="btn_logout">Logout</string>
+    <string name="logout_confirm">Are you sure you want to logout?</string>
+    <string name="about_app">About</string>
+    <string name="app_version">Version 1.0</string>
+    <string name="current_prices">Current Prices: Chai ₹%1$s | Coffee ₹%2$s</string>
+
+    <!-- Day Detail -->
+    <string name="day_detail_title">Day Details</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Daily Reminders</string>
+    <string name="notif_channel_desc">Reminds you to enter daily chai/coffee count</string>
+    <string name="notif_title">☕ Time to log!</string>
+    <string name="notif_message">Don\'t forget to enter today\'s chai &amp; coffee count.</string>
+
+    <!-- General -->
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_empty_fields">Please fill in all required fields</string>
+    <string name="error_invalid_email">Please enter a valid email</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords don\'t match</string>
+    <string name="error_select_role">Please select a role</string>
+    <string name="cups">cups</string>
+    <string name="rupee_symbol">₹</string>
+
+    <!-- Share -->
+    <string name="share_daily_report">📊 *Daily Report - %1$s*\n\n☕ Chai: %2$d cups\n☕ Coffee: %3$d cups\n💰 Total: ₹%4$s\n\n_Sent via Chai Coffee Manager_</string>
+    <string name="share_monthly_report">📊 *Monthly Report - %1$s*\n\n☕ Chai: %2$d cups\n☕ Coffee: %3$d cups\n💰 Total: ₹%4$s\n📅 Days: %5$d\n\n_Sent via Chai Coffee Manager_</string>
+</resources>

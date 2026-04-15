@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary - Warm Orange (Chai) -->
+    <color name="primary">#E67E22</color>
+    <color name="primary_dark">#D35400</color>
+    <color name="primary_light">#F5B041</color>
+    <color name="primary_variant">#CA6F1E</color>
+
+    <!-- Secondary - Rich Brown (Coffee) -->
+    <color name="secondary">#6F4E37</color>
+    <color name="secondary_dark">#5D4037</color>
+    <color name="secondary_light">#8D6E63</color>
+
+    <!-- Accent -->
+    <color name="accent">#FF9800</color>
+    <color name="accent_dark">#F57C00</color>
+
+    <!-- Background -->
+    <color name="bg_primary">#FFF8F0</color>
+    <color name="bg_secondary">#FFF3E0</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_dark">#2C1810</color>
+
+    <!-- Text -->
+    <color name="text_primary">#2C1810</color>
+    <color name="text_secondary">#6D4C41</color>
+    <color name="text_hint">#BCAAA4</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status colors -->
+    <color name="success">#27AE60</color>
+    <color name="error">#E74C3C</color>
+    <color name="warning">#F39C12</color>
+    <color name="info">#3498DB</color>
+
+    <!-- Card backgrounds -->
+    <color name="card_chai">#FFF3E0</color>
+    <color name="card_coffee">#EFEBE9</color>
+    <color name="card_total">#E8F5E9</color>
+    <color name="card_chai_icon">#E67E22</color>
+    <color name="card_coffee_icon">#6F4E37</color>
+    <color name="card_total_icon">#27AE60</color>
+
+    <!-- Calendar -->
+    <color name="calendar_entry_dot">#E67E22</color>
+    <color name="calendar_selected">#E67E22</color>
+    <color name="calendar_today">#FFF3E0</color>
+
+    <!-- Gradient -->
+    <color name="gradient_start">#E67E22</color>
+    <color name="gradient_center">#D35400</color>
+    <color name="gradient_end">#6F4E37</color>
+
+    <!-- Chart colors -->
+    <color name="chart_chai">#E67E22</color>
+    <color name="chart_coffee">#6F4E37</color>
+    <color name="chart_total">#27AE60</color>
+
+    <!-- Standard -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="divider">#E0E0E0</color>
+    <color name="ripple">#20E67E22</color>
+    <color name="shadow">#1A000000</color>
+</resources>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "270180651487",
+    "project_id": "chai-coffee-manager",
+    "storage_bucket": "chai-coffee-manager.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270180651487:android:47b6988ed44b5c9486346a",
+        "android_client_info": {
+          "package_name": "com.example.chaiwalaapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBb2M2ut3lMu6dCv8EbjrmJ4tHRHWyV6w0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
