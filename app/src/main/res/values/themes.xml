@@ -24,7 +24,12 @@
         <item name="android:statusBarColor">@color/primary</item>
     </style>
 
+    <!-- Base Widget style required for dot-notation child styles to resolve -->
+    <style name="Widget.ChaiwalaApp" parent="" />
+
     <!-- Button Styles -->
+    <style name="Widget.ChaiwalaApp.Button" parent="Widget.Material3.Button" />
+
     <style name="Widget.ChaiwalaApp.Button.Primary" parent="Widget.Material3.Button">
         <item name="android:textColor">@color/text_white</item>
         <item name="android:textSize">@dimen/text_md</item>

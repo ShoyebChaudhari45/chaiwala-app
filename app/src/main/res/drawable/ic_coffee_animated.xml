@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Animated coffee cup — steam uses <group> so translateY works correctly -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="80dp"
+            android:height="80dp"
+            android:viewportWidth="80"
+            android:viewportHeight="80">
+
+            <!-- Cup body -->
+            <path
+                android:fillColor="#6F4E37"
+                android:pathData="M15,35 L65,35 L60,65 Q59,70 54,70 L26,70 Q21,70 20,65 Z" />
+
+            <!-- Cup rim -->
+            <path
+                android:fillColor="#5D4037"
+                android:pathData="M12,30 Q12,35 15,35 L65,35 Q68,35 68,30 Q68,25 65,25 L15,25 Q12,25 12,30 Z" />
+
+            <!-- Dark coffee inside -->
+            <path
+                android:fillColor="#3E2723"
+                android:pathData="M17,35 L63,35 L58,63 Q57,67 54,67 L26,67 Q23,67 22,63 Z" />
+
+            <!-- Cream swirl -->
+            <path
+                android:fillColor="#FFF8E1"
+                android:alpha="0.85"
+                android:pathData="M30,40 Q35,37 40,40 Q45,43 50,40 L50,46 Q45,49 40,46 Q35,43 30,46 Z" />
+
+            <!-- Cup handle -->
+            <path
+                android:fillColor="#5D4037"
+                android:pathData="M65,38 Q78,38 78,50 Q78,62 65,62 L62,62 L62,57 Q70,57 70,50 Q70,43 62,43 L62,38 Z" />
+
+            <!-- Saucer -->
+            <path
+                android:fillColor="#BDBDBD"
+                android:pathData="M8,72 Q8,76 40,76 Q72,76 72,72 Q72,68 40,68 Q8,68 8,72 Z" />
+
+            <!-- Steam wave 1 — inside a GROUP so translateY works -->
+            <group android:name="csteam1">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#AAAAAA"
+                    android:strokeWidth="2.5"
+                    android:strokeLineCap="round"
+                    android:pathData="M27,20 Q30,15 27,10 Q24,5 27,0" />
+            </group>
+
+            <!-- Steam wave 2 -->
+            <group android:name="csteam2">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#AAAAAA"
+                    android:strokeWidth="2.5"
+                    android:strokeLineCap="round"
+                    android:pathData="M40,22 Q43,17 40,12 Q37,7 40,2" />
+            </group>
+
+            <!-- Steam wave 3 -->
+            <group android:name="csteam3">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#AAAAAA"
+                    android:strokeWidth="2.5"
+                    android:strokeLineCap="round"
+                    android:pathData="M53,20 Q56,15 53,10 Q50,5 53,0" />
+            </group>
+
+            <!-- Shine highlight -->
+            <path
+                android:fillColor="#FFFFFF"
+                android:alpha="0.15"
+                android:pathData="M22,40 Q40,38 58,40 L58,45 Q40,43 22,45 Z" />
+        </vector>
+    </aapt:attr>
+
+    <!-- Animate group csteam1 translateY -->
+    <target android:name="csteam1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateY"
+                android:valueFrom="0"
+                android:valueTo="-8"
+                android:duration="1400"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:interpolator/accelerate_decelerate" />
+        </aapt:attr>
+    </target>
+
+    <!-- Animate group csteam2 translateY -->
+    <target android:name="csteam2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateY"
+                android:valueFrom="0"
+                android:valueTo="-8"
+                android:startOffset="350"
+                android:duration="1400"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:interpolator/accelerate_decelerate" />
+        </aapt:attr>
+    </target>
+
+    <!-- Animate group csteam3 translateY -->
+    <target android:name="csteam3">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateY"
+                android:valueFrom="0"
+                android:valueTo="-8"
+                android:startOffset="700"
+                android:duration="1400"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:interpolator/accelerate_decelerate" />
+        </aapt:attr>
+    </target>
+</animated-vector>

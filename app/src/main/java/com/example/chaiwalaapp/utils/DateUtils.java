@@ -8,25 +8,31 @@ import java.util.Locale;
 
 public class DateUtils {
 
-    private static final SimpleDateFormat storageFormat =
-            new SimpleDateFormat(Constants.DATE_FORMAT, Locale.getDefault());
-    private static final SimpleDateFormat displayFormat =
-            new SimpleDateFormat(Constants.DISPLAY_DATE_FORMAT, Locale.getDefault());
-    private static final SimpleDateFormat monthFormat =
-            new SimpleDateFormat(Constants.MONTH_FORMAT, Locale.getDefault());
+    // SimpleDateFormat is NOT thread-safe; create per-call instances.
+    private static SimpleDateFormat storageFormat() {
+        return new SimpleDateFormat(Constants.DATE_FORMAT, Locale.getDefault());
+    }
+
+    private static SimpleDateFormat displayFormat() {
+        return new SimpleDateFormat(Constants.DISPLAY_DATE_FORMAT, Locale.getDefault());
+    }
+
+    private static SimpleDateFormat monthFormat() {
+        return new SimpleDateFormat(Constants.MONTH_FORMAT, Locale.getDefault());
+    }
 
     public static String getTodayDate() {
-        return storageFormat.format(new Date());
+        return storageFormat().format(new Date());
     }
 
     public static String getCurrentMonth() {
-        return monthFormat.format(new Date());
+        return monthFormat().format(new Date());
     }
 
     public static String formatForDisplay(String storedDate) {
         try {
-            Date date = storageFormat.parse(storedDate);
-            return date != null ? displayFormat.format(date) : storedDate;
+            Date date = storageFormat().parse(storedDate);
+            return date != null ? displayFormat().format(date) : storedDate;
         } catch (ParseException e) {
             return storedDate;
         }
@@ -35,18 +41,18 @@ public class DateUtils {
     public static String formatDate(int year, int month, int day) {
         Calendar cal = Calendar.getInstance();
         cal.set(year, month, day);
-        return storageFormat.format(cal.getTime());
+        return storageFormat().format(cal.getTime());
     }
 
     public static String formatMonth(int year, int month) {
         Calendar cal = Calendar.getInstance();
         cal.set(year, month, 1);
-        return monthFormat.format(cal.getTime());
+        return monthFormat().format(cal.getTime());
     }
 
     public static String getMonthDisplayName(String monthStr) {
         try {
-            Date date = monthFormat.parse(monthStr);
+            Date date = monthFormat().parse(monthStr);
             if (date != null) {
                 SimpleDateFormat sdf = new SimpleDateFormat("MMMM yyyy", Locale.getDefault());
                 return sdf.format(date);
@@ -59,7 +65,7 @@ public class DateUtils {
 
     public static String getDayOfDate(String dateStr) {
         try {
-            Date date = storageFormat.parse(dateStr);
+            Date date = storageFormat().parse(dateStr);
             if (date != null) {
                 SimpleDateFormat sdf = new SimpleDateFormat("dd", Locale.getDefault());
                 return sdf.format(date);
@@ -72,7 +78,7 @@ public class DateUtils {
 
     public static String getMonthShortOfDate(String dateStr) {
         try {
-            Date date = storageFormat.parse(dateStr);
+            Date date = storageFormat().parse(dateStr);
             if (date != null) {
                 SimpleDateFormat sdf = new SimpleDateFormat("MMM", Locale.getDefault());
                 return sdf.format(date);
@@ -85,7 +91,7 @@ public class DateUtils {
 
     public static int[] parseDateComponents(String dateStr) {
         try {
-            Date date = storageFormat.parse(dateStr);
+            Date date = storageFormat().parse(dateStr);
             if (date != null) {
                 Calendar cal = Calendar.getInstance();
                 cal.setTime(date);

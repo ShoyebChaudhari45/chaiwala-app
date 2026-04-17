@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -161,7 +163,12 @@ public class AddEntryActivity extends AppCompatActivity {
         int coffeeCount = parseCount(etCoffeeCount);
 
         if (chaiCount == 0 && coffeeCount == 0) {
-            Toast.makeText(this, "Please enter at least one chai or coffee count", Toast.LENGTH_SHORT).show();
+            // Shake both input fields to signal error
+            Animation shake = AnimationUtils.loadAnimation(this, R.anim.shake);
+            etChaiCount.startAnimation(shake);
+            etCoffeeCount.startAnimation(shake);
+            Toast.makeText(this, "Please enter at least one chai or coffee count",
+                    Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -178,13 +185,14 @@ public class AddEntryActivity extends AppCompatActivity {
         setLoading(true);
 
         if (isEditing && editEntryId != null) {
-            // Update existing
             repo.updateEntry(editEntryId, entry, new FirebaseRepository.EntryCallback() {
                 @Override
                 public void onSuccess(String entryId) {
                     setLoading(false);
                     Toast.makeText(AddEntryActivity.this, R.string.entry_updated, Toast.LENGTH_SHORT).show();
+                    // Smooth exit
                     finish();
+                    overridePendingTransition(android.R.anim.fade_in, android.R.anim.slide_out_right);
                 }
 
                 @Override
@@ -220,6 +228,7 @@ public class AddEntryActivity extends AppCompatActivity {
                                 addNewEntry(entry);
                             })
                             .setNeutralButton(R.string.cancel, (d, w) -> setLoading(false))
+                            .setOnCancelListener(d -> setLoading(false))  // handles back-press dismiss
                             .show();
                 } else {
                     addNewEntry(entry);
@@ -234,7 +243,9 @@ public class AddEntryActivity extends AppCompatActivity {
             public void onSuccess(String entryId) {
                 setLoading(false);
                 Toast.makeText(AddEntryActivity.this, R.string.entry_saved, Toast.LENGTH_SHORT).show();
+                // Smooth exit back to dashboard
                 finish();
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.slide_out_right);
             }
 
             @Override

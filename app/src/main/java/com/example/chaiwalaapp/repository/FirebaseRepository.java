@@ -239,12 +239,20 @@ public class FirebaseRepository {
     }
 
     public void getEntriesForDate(String date, EntriesCallback callback) {
+        // NOTE: Do NOT add orderBy(timestamp) here — it would require a composite Firestore index.
+        // We sort client-side instead, which is free and works offline too.
         db.collection(Constants.COLLECTION_ENTRIES)
                 .whereEqualTo("date", date)
-                .orderBy("timestamp", Query.Direction.DESCENDING)
                 .get()
                 .addOnSuccessListener(snapshots -> {
                     List<Entry> entries = parseEntries(snapshots);
+                    // Sort by timestamp descending on the client (most recent first)
+                    entries.sort((a, b) -> {
+                        if (a.getTimestamp() == null && b.getTimestamp() == null) return 0;
+                        if (a.getTimestamp() == null) return 1;
+                        if (b.getTimestamp() == null) return -1;
+                        return b.getTimestamp().compareTo(a.getTimestamp());
+                    });
                     callback.onSuccess(entries);
                 })
                 .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
@@ -253,7 +261,19 @@ public class FirebaseRepository {
     public void getEntriesForMonth(String month, EntriesCallback callback) {
         // month format: "2026-04"
         String start = month + "-01";
-        String end = month + "-31";
+        // Dynamically compute last day of month to avoid missing entries in short months
+        String end;
+        try {
+            java.util.Calendar cal = java.util.Calendar.getInstance();
+            String[] parts = month.split("-");
+            cal.set(java.util.Calendar.YEAR, Integer.parseInt(parts[0]));
+            cal.set(java.util.Calendar.MONTH, Integer.parseInt(parts[1]) - 1);
+            cal.set(java.util.Calendar.DAY_OF_MONTH, 1);
+            int lastDay = cal.getActualMaximum(java.util.Calendar.DAY_OF_MONTH);
+            end = String.format(java.util.Locale.US, "%s-%02d", month, lastDay);
+        } catch (Exception e) {
+            end = month + "-31"; // fallback
+        }
         db.collection(Constants.COLLECTION_ENTRIES)
                 .whereGreaterThanOrEqualTo("date", start)
                 .whereLessThanOrEqualTo("date", end)

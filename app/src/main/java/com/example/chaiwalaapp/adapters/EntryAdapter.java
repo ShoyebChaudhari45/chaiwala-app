@@ -73,8 +73,9 @@ public class EntryAdapter extends RecyclerView.Adapter<EntryAdapter.EntryViewHol
             tvBy = itemView.findViewById(R.id.tvEntryBy);
 
             itemView.setOnClickListener(v -> {
-                if (listener != null && getAdapterPosition() != RecyclerView.NO_POSITION) {
-                    listener.onEntryClick(entries.get(getAdapterPosition()));
+                int pos = getAdapterPosition();
+                if (listener != null && pos != RecyclerView.NO_POSITION) {
+                    listener.onEntryClick(entries.get(pos));
                 }
             });
         }
@@ -82,7 +83,7 @@ public class EntryAdapter extends RecyclerView.Adapter<EntryAdapter.EntryViewHol
         void bind(Entry entry) {
             tvDay.setText(DateUtils.getDayOfDate(entry.getDate()));
             tvMonth.setText(DateUtils.getMonthShortOfDate(entry.getDate()));
-            tvChai.setText("☕ " + entry.getChaiCount());
+            tvChai.setText("🍵 " + entry.getChaiCount());
             tvCoffee.setText("☕ " + entry.getCoffeeCount());
             tvTotal.setText(String.format(Locale.getDefault(), "₹%.0f", entry.getTotalAmount()));
 

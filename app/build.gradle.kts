@@ -73,6 +73,19 @@ dependencies {
     // Charts
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 
+    // Glide for GIF support
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
+
+    // Native GIF drawable (alternative/complement to Glide)
+    implementation("pl.droidsonroids.gif:android-gif-drawable:1.2.28")
+
+    // Lottie for beautiful JSON animations
+    implementation("com.airbnb.android:lottie:6.4.0")
+
+    // SwipeRefreshLayout for pull-to-refresh
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

@@ -3,26 +3,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/spacing_sm"
+    android:layout_marginBottom="10dp"
     android:foreground="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="@dimen/radius_md"
-    app:cardElevation="@dimen/elevation_sm"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="3dp"
     app:cardBackgroundColor="@color/bg_card">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="@dimen/spacing_md"
+        android:padding="14dp"
         android:gravity="center_vertical">
 
         <!-- Date Badge -->
         <LinearLayout
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:background="@drawable/bg_stat_chai"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_stat_card_chai"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -32,7 +32,7 @@
                 android:layout_height="wrap_content"
                 android:text="15"
                 android:textColor="@color/primary"
-                android:textSize="@dimen/text_lg"
+                android:textSize="18sp"
                 android:fontFamily="sans-serif-black" />
 
             <TextView
@@ -40,8 +40,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Apr"
-                android:textColor="@color/primary"
-                android:textSize="@dimen/text_xs" />
+                android:textColor="@color/card_chai_icon"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif-medium" />
         </LinearLayout>
 
         <!-- Details -->
@@ -49,31 +50,42 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_marginStart="12dp"
             android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
                 <TextView
                     android:id="@+id/tvEntryChai"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="☕ 25"
+                    android:background="@drawable/bg_stat_card_chai"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:text="🍵 0"
                     android:textColor="@color/card_chai_icon"
-                    android:textSize="@dimen/text_md"
+                    android:textSize="12sp"
                     android:fontFamily="sans-serif-medium" />
 
                 <TextView
                     android:id="@+id/tvEntryCoffee"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/spacing_md"
-                    android:text="☕ 10"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_stat_card_coffee"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:text="☕ 0"
                     android:textColor="@color/card_coffee_icon"
-                    android:textSize="@dimen/text_md"
+                    android:textSize="12sp"
                     android:fontFamily="sans-serif-medium" />
             </LinearLayout>
 
@@ -81,9 +93,9 @@
                 android:id="@+id/tvEntryNotes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="4dp"
                 android:textColor="@color/text_hint"
-                android:textSize="@dimen/text_xs"
+                android:textSize="11sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:visibility="gone" />
@@ -92,19 +104,31 @@
                 android:id="@+id/tvEntryBy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="3dp"
                 android:textColor="@color/text_hint"
-                android:textSize="@dimen/text_xs" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <!-- Total -->
-        <TextView
-            android:id="@+id/tvEntryTotal"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="₹350"
-            android:textColor="@color/card_total_icon"
-            android:textSize="@dimen/text_lg"
-            android:fontFamily="sans-serif-black" />
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_stat_card_total"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <TextView
+                android:id="@+id/tvEntryTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹0"
+                android:textColor="@color/card_total_icon"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-black" />
+        </LinearLayout>
     </LinearLayout>
 </androidx.cardview.widget.CardView>
